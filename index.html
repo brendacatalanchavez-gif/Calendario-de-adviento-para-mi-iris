@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Navidad contigo, Iris ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="nieve"></div>
+
+    <!-- PANTALLA DE ENTRADA -->
+    <section id="entrada" class="pantalla entrada">
+
+        <div class="luces">
+            ✦ · ✧ · ✦ · ✧ · ✦
+        </div>
+
+        <div class="bienvenida">
+            <p class="etiqueta">UN PEDACITO DE MI EN ESTOS REGALOS</p>
+            <h1>Una Navidad<br>contigo, Iris</h1>
+            <p class="frase">
+                Hay un pequeño mundo esperándote...
+            </p>
+        </div>
+
+        <div class="escena-puerta">
+
+            <div class="guirnalda">🌲 ✨ 🌲 ✨ 🌲</div>
+
+            <button id="abrirPuerta" class="puerta-principal">
+                <span class="adorno">🎀</span>
+                <span class="numero-puerta">24</span>
+                <span class="texto-puerta">TOCA PARA ENTRAR</span>
+                <span class="manija"></span>
+            </button>
+
+            <p class="indicacion">
+                ♡ Abre la puerta, hay algo para ti ♡
+            </p>
+
+        </div>
+
+        <div class="pie-entrada">
+            Preparado con amor, para la persona que me inspira.
+        </div>
+    </section>
+
+    <!-- PANTALLA DEL CALENDARIO -->
+    <section id="calendario" class="pantalla calendario oculto">
+
+        <header class="cabecera-calendario">
+            <button id="volver" class="volver">← Volver</button>
+            <p class="etiqueta">DICIEMBRE 2026</p>
+            <h1>24 pequeños regalos ♡</h1>
+            <p>Cada día guarda un pedacito de mi corazón.</p>
+            <div class="progreso">
+                <div id="barraProgreso"></div>
+            </div>
+            <p id="contador">0 de 24 regalos descubiertos</p>
+        </header>
+
+        <div id="regalos" class="rejilla-regalos"></div>
+
+        <footer>
+            <p>Con cariño, para mi cachifa </p>
+            <span>🎄 ❄️ 🎁 ❄️ 🎄</span>
+        </footer>
+
+    </section>
+
+    <!-- VENTANA DE REGALOS -->
+    <div id="modal" class="modal oculto">
+        <div class="caja-sorpresa">
+            <button id="cerrar" class="cerrar">×</button>
+            <div id="animacionRegalo" class="regalo-grande">🎁</div>
+            <p id="diaSorpresa" class="etiqueta"></p>
+            <h2 id="tituloSorpresa"></h2>
+            <div id="contenidoSorpresa"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
