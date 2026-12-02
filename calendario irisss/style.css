@@ -1,0 +1,507 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+    --red: #a51d32;
+    --dark-red: #681626;
+    --green: #123d30;
+    --gold: #e7bd70;
+    --cream: #fff5e7;
+    --white: #fffdf9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--cream);
+    font-family: 'Quicksand', sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 0%, #285b49, transparent 65%),
+        linear-gradient(150deg, #0a201b, #123d30 55%, #071812);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* PANTALLAS */
+
+.pantalla {
+    min-height: 100vh;
+    position: relative;
+    padding: 30px 20px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* ENTRADA */
+
+.entrada {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.entrada::before,
+.entrada::after {
+    content: "✦";
+    position: absolute;
+    color: var(--gold);
+    font-size: 65px;
+    opacity: .3;
+    animation: flotar 5s ease-in-out infinite;
+    z-index: -1;
+}
+
+.entrada::before {
+    top: 25%;
+    left: 9%;
+}
+
+.entrada::after {
+    bottom: 20%;
+    right: 9%;
+    animation-delay: 2s;
+}
+
+.luces {
+    color: var(--gold);
+    letter-spacing: 18px;
+    font-size: 22px;
+    animation: brillar 2s infinite alternate;
+}
+
+.bienvenida {
+    margin-top: 35px;
+}
+
+.etiqueta {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--gold);
+}
+
+.bienvenida h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 20px 0;
+    text-shadow: 0 0 30px #e7bd7033;
+}
+
+.frase {
+    color: #e6d8c3;
+    font-size: 14px;
+}
+
+/* PUERTA PRINCIPAL */
+
+.escena-puerta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 35px auto;
+}
+
+.guirnalda {
+    font-size: 25px;
+    letter-spacing: 5px;
+    margin-bottom: -8px;
+    position: relative;
+    z-index: 2;
+}
+
+.puerta-principal {
+    position: relative;
+    width: min(270px, 75vw);
+    height: 350px;
+    border: 10px solid #d6a451;
+    border-radius: 140px 140px 8px 8px;
+    background:
+        linear-gradient(90deg, #701c2a, #b62b40 48%, #791c2b);
+    box-shadow:
+        0 0 0 5px #643c25,
+        0 0 35px #e7bd7044,
+        inset 0 0 35px #3e101c;
+    color: var(--cream);
+    cursor: pointer;
+    transition: transform .4s, box-shadow .4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.puerta-principal::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 2px solid #e7bd7080;
+    border-radius: 120px 120px 3px 3px;
+    pointer-events: none;
+}
+
+.puerta-principal:hover {
+    transform: scale(1.035);
+    box-shadow: 0 0 55px #e7bd7080;
+}
+
+.adorno {
+    font-size: 55px;
+    filter: drop-shadow(0 4px 5px #0006);
+}
+
+.numero-puerta {
+    font-family: 'Playfair Display', serif;
+    font-size: 62px;
+    color: var(--gold);
+}
+
+.texto-puerta {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.manija {
+    position: absolute;
+    right: 27px;
+    top: 55%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff3bf, #bc853b);
+    box-shadow: 0 0 12px #f3d58c;
+}
+
+.indicacion {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #e7bd70;
+    animation: latido 2s infinite;
+}
+
+.pie-entrada {
+    color: #c9b99d;
+    font-size: 12px;
+    padding: 20px;
+}
+
+/* CALENDARIO */
+
+.calendario {
+    background:
+        radial-gradient(ellipse at 50% 0%, #285b49, transparent 60%);
+}
+
+.cabecera-calendario {
+    max-width: 800px;
+    margin: 20px auto 45px;
+    text-align: center;
+    position: relative;
+}
+
+.cabecera-calendario h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 50px);
+    color: var(--gold);
+    font-weight: 500;
+    margin: 18px 0;
+}
+
+.cabecera-calendario > p:not(.etiqueta) {
+    color: #e3d7c6;
+    font-size: 13px;
+}
+
+.volver {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 10px 16px;
+    background: #ffffff12;
+    color: var(--cream);
+    border: 1px solid #ffffff30;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.progreso {
+    height: 7px;
+    background: #ffffff20;
+    border-radius: 20px;
+    margin: 25px auto 10px;
+    max-width: 400px;
+    overflow: hidden;
+}
+
+#barraProgreso {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #fff0b5);
+    border-radius: 20px;
+    transition: width .5s;
+}
+
+.rejilla-regalos {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.regalo {
+    min-height: 155px;
+    position: relative;
+    border: 1px solid #e7bd7070;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #b52b40, #741b30);
+    box-shadow: 0 7px 0 #481522, 0 12px 25px #0003;
+    cursor: pointer;
+    color: white;
+    transition: transform .3s, filter .3s;
+    overflow: hidden;
+}
+
+.regalo:nth-child(3n) {
+    background: linear-gradient(145deg, #d0a04e, #88612e);
+    color: #fffaf0;
+}
+
+.regalo:nth-child(3n + 2) {
+    background: linear-gradient(145deg, #247452, #10432f);
+}
+
+.regalo:not(:disabled):hover {
+    transform: translateY(-9px) rotate(-2deg);
+    filter: brightness(1.2);
+}
+
+.regalo:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    filter: grayscale(.35);
+}
+
+.regalo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 47%;
+    width: 12px;
+    background: #f3d48a;
+    opacity: .9;
+}
+
+.regalo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 43%;
+    height: 12px;
+    background: #f3d48a;
+    opacity: .9;
+}
+
+.regalo .numero-regalo {
+    position: relative;
+    z-index: 2;
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin-top: 15px;
+}
+
+.regalo .moño {
+    display: block;
+    position: relative;
+    z-index: 2;
+    font-size: 26px;
+    margin-top: 7px;
+}
+
+.regalo .estado {
+    display: block;
+    position: relative;
+    z-index: 2;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.calendario footer {
+    text-align: center;
+    padding: 55px 15px 25px;
+    line-height: 2.5;
+    color: var(--gold);
+}
+
+/* SORPRESAS */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #050d0bce;
+    backdrop-filter: blur(10px);
+}
+
+.caja-sorpresa {
+    position: relative;
+    width: min(460px, 100%);
+    padding: 45px 30px;
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    text-align: center;
+    color: #49372b;
+    background: linear-gradient(145deg, #fffaf0, #f7e6c8);
+    box-shadow: 0 20px 80px #0008;
+    animation: abrirCaja .6s ease;
+}
+
+.cerrar {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    background: none;
+    border: none;
+    color: var(--red);
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.regalo-grande {
+    font-size: 75px;
+    animation: rebote .8s ease;
+}
+
+.caja-sorpresa h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--red);
+    margin: 15px 0;
+}
+
+#contenidoSorpresa {
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+#contenidoSorpresa img {
+    max-width: 100%;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+#contenidoSorpresa a {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 18px;
+    background: var(--green);
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+}
+
+/* NIEVE */
+
+.copo {
+    position: fixed;
+    top: -30px;
+    z-index: 15;
+    color: white;
+    pointer-events: none;
+    text-shadow: 0 0 12px white;
+    animation: nevar linear forwards;
+}
+
+@keyframes nevar {
+    to {
+        transform: translateY(110vh) translateX(70px) rotate(360deg);
+        opacity: .1;
+    }
+}
+
+@keyframes brillar {
+    to { text-shadow: 0 0 20px var(--gold); }
+}
+
+@keyframes flotar {
+    50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+@keyframes latido {
+    50% { transform: scale(1.06); }
+}
+
+@keyframes abrirCaja {
+    from { opacity: 0; transform: scale(.6) rotate(-5deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes rebote {
+    50% { transform: scale(1.25) rotate(10deg); }
+}
+
+@media(max-width: 650px) {
+    .rejilla-regalos {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .regalo {
+        min-height: 120px;
+    }
+
+    .regalo .numero-regalo {
+        font-size: 32px;
+    }
+
+    .volver {
+        position: static;
+        margin-bottom: 20px;
+    }
+
+    .cabecera-calendario {
+        margin-top: 5px;
+    }
+}
+
+@media(max-width: 380px) {
+    .rejilla-regalos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.puerta-principal {
+    transform-origin: left center;
+    perspective: 1000px;
+}
+
+.puerta-principal.abriendo {
+    transform: perspective(1000px) rotateY(-105deg);
+    opacity: 0;
+    transition: transform .65s ease, opacity .65s ease;
+}
